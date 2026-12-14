@@ -1,0 +1,70 @@
+import java.util.Scanner;
+
+class Node {
+    int data;
+    Node prev, next;
+    Node(int data) {
+        this.data = data;
+        this.prev = null;
+        this.next = null;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int N = sc.nextInt();
+        
+        Node head = null, tail = null;
+        for (int i = 0; i < N; i++) {
+            int val = sc.nextInt();
+            Node newNode = new Node(val);
+            if (head == null) {
+                head = tail = newNode;
+            } else {
+                tail.next = newNode;
+                newNode.prev = tail;
+                tail = newNode;
+            }
+        }
+        
+        int X = sc.nextInt();
+        int P = sc.nextInt();
+        
+        Node curr = head;
+        for (int i = 0; i < P && curr != null; i++) {
+            curr = curr.next;
+        }
+        
+        if (curr != null) {
+            Node newNode = new Node(X);
+            newNode.next = curr.next;
+            newNode.prev = curr;
+            
+            if (curr.next != null) {
+                curr.next.prev = newNode;
+            } else {
+                tail = newNode; 
+            }
+            curr.next = newNode;
+        }
+        
+      
+        Node temp = head;
+        while (temp != null) {
+            System.out.print(temp.data + (temp.next != null ? " " : ""));
+            temp = temp.next;
+        }
+        System.out.println();
+        
+        temp = tail;
+        while (temp != null) {
+            System.out.print(temp.data + (temp.prev != null ? " " : ""));
+            temp = temp.prev;
+        }
+        System.out.println();
+        
+        sc.close();
+    }
+}
